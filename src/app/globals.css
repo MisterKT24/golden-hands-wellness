@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
+/* ────────────────────────────────────────────────────────────────
+   LIGHT THEME — raw values
+   ────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* brand palette */
+  --brand-blue:         #b6c7f0;
+  --brand-blue-ink:     #7a8fc8;
+  --brand-lavender:     #8b7fc4;
+  --brand-lavender-ink: #6e62a8;
+  --brand-gold:         #d4b78a;
+  --brand-gold-ink:     #b89766;
+  --brand-ink:          #2c2a4a;
+  --brand-ink-soft:     #454168;
+
+  /* surfaces */
+  --surface-base:          #f9faff;
+  --surface-raised:        #ffffff;
+  --surface-sunken:        #eef2fb;
+  --surface-border:        rgba(44, 42, 74, 0.08);
+  --surface-border-strong: rgba(44, 42, 74, 0.16);
+
+  /* status */
+  --status-success: #7fb89c;
+  --status-warning: #e0b86b;
+  --status-danger:  #d18b8b;
+
+  /* mood scale */
+  --mood-great:    #7fb89c;
+  --mood-good:     #a8cdb8;
+  --mood-ok:       #c5b4ea;
+  --mood-tired:    #e0b86b;
+  --mood-stressed: #d18b8b;
+
+  /* glass */
+  --glass-bg:     rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.5);
 }
 
+/* ────────────────────────────────────────────────────────────────
+   DARK THEME — overrides (toggled by adding `.dark` to <html>)
+   ────────────────────────────────────────────────────────────── */
+:root.dark {
+  --surface-base:          #0f0e1f;
+  --surface-raised:        #1a1830;
+  --surface-sunken:        #13122a;
+  --surface-border:        rgba(255, 255, 255, 0.08);
+  --surface-border-strong: rgba(255, 255, 255, 0.16);
+
+  --brand-ink:      #f5f3ff;
+  --brand-ink-soft: #c9c5e0;
+
+  --glass-bg:     rgba(15, 14, 31, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ────────────────────────────────────────────────────────────────
+   TAILWIND V4 THEME — maps utility classes to the CSS variables
+   `inline` keeps the var() reference live, so dark mode flips them.
+   ────────────────────────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* fonts */
+  --font-display: var(--font-display);
+  --font-sans:    var(--font-sans);
+
+  /* colors — generates bg-*, text-*, border-*, ring-* utilities */
+  --color-brand-blue:         var(--brand-blue);
+  --color-brand-blue-ink:     var(--brand-blue-ink);
+  --color-brand-lavender:     var(--brand-lavender);
+  --color-brand-lavender-ink: var(--brand-lavender-ink);
+  --color-brand-gold:         var(--brand-gold);
+  --color-brand-gold-ink:     var(--brand-gold-ink);
+  --color-brand-ink:          var(--brand-ink);
+  --color-brand-ink-soft:     var(--brand-ink-soft);
+
+  --color-surface-base:          var(--surface-base);
+  --color-surface-raised:        var(--surface-raised);
+  --color-surface-sunken:        var(--surface-sunken);
+  --color-surface-border:        var(--surface-border);
+  --color-surface-border-strong: var(--surface-border-strong);
+
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger:  var(--status-danger);
+
+  --color-mood-great:    var(--mood-great);
+  --color-mood-good:     var(--mood-good);
+  --color-mood-ok:       var(--mood-ok);
+  --color-mood-tired:    var(--mood-tired);
+  --color-mood-stressed: var(--mood-stressed);
+
+  /* custom font sizes (with line-height + letter-spacing baked in via Tailwind v4 syntax) */
+  --text-display-hero: clamp(48px, 7vw, 88px);
+  --text-display-hero--line-height: 1.02;
+  --text-display-hero--letter-spacing: -0.02em;
+
+  --text-display-section: clamp(36px, 4vw, 56px);
+  --text-display-section--line-height: 1.08;
+  --text-display-section--letter-spacing: -0.015em;
+
+  --text-display-card: 28px;
+  --text-display-card--line-height: 1.15;
+  --text-display-card--letter-spacing: -0.01em;
+
+  --text-eyebrow: 11px;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.15em;
+  --text-eyebrow--font-weight: 600;
+
+  /* extra border radius beyond Tailwind defaults */
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-4xl: 36px;
+
+  /* custom shadows */
+  --shadow-soft:          0 2px 8px rgba(44,42,74,0.04), 0 1px 2px rgba(44,42,74,0.03);
+  --shadow-card:          0 8px 32px rgba(44,42,74,0.06), 0 1px 2px rgba(44,42,74,0.04);
+  --shadow-lift:          0 16px 48px rgba(44,42,74,0.10), 0 2px 4px rgba(44,42,74,0.05);
+  --shadow-glow-lavender: 0 0 40px rgba(139,127,196,0.25);
+  --shadow-glow-gold:     0 0 32px rgba(212,183,138,0.30);
+
+  /* custom animations */
+  --animate-orb-float: orb-float 10s ease-in-out infinite;
+  --animate-shimmer:   shimmer 2.5s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ────────────────────────────────────────────────────────────────
+   KEYFRAMES (referenced by --animate-* tokens above)
+   ────────────────────────────────────────────────────────────── */
+@keyframes orb-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(20px, -20px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
 }
 
+/* ────────────────────────────────────────────────────────────────
+   GLOBAL BASE
+   ────────────────────────────────────────────────────────────── */
+html, body { height: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface-base);
+  color: var(--brand-ink);
+}
+
+::selection { background: var(--brand-lavender); color: white; }
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
