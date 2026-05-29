@@ -11,6 +11,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = (localStorage.getItem("gh-theme") as Theme | null) ?? "light";
+    // Hydration-safe read from localStorage; setState here is intentional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(saved);
     document.documentElement.classList.toggle("dark", saved === "dark");
   }, []);
