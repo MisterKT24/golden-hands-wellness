@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { mockLatency } from "@/lib/latency";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- preserved to match Next.js route handler signature and existing test invocations that pass a Request
 export async function GET(_req: Request) {
   await mockLatency();
   const session = await getSession();
