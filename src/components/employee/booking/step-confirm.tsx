@@ -28,6 +28,7 @@ export function StepConfirm({ officeAddress, scheduledAt, durationMin, onBack, o
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset error state before initiating async preview fetch keyed on scheduledAt/durationMin
     setPreviewError(null);
     apiPost<{ therapist: AssignedTherapist }>("/api/bookings/preview", {
       scheduledAt: scheduledAt.toISOString(),

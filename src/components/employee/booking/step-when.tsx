@@ -23,6 +23,7 @@ export function StepWhen({
   useEffect(() => {
     if (!value.date) return;
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- set loading flag before initiating async availability fetch keyed on value.date
     setLoading(true);
     const key = value.date.toISOString().slice(0, 10);
     apiGet<{ slots: Slot[] }>(`/api/availability?date=${key}`)
