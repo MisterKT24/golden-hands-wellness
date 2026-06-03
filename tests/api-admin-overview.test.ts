@@ -17,7 +17,7 @@ let employeeId: string;
 
 beforeAll(async () => {
   await runSeed();
-  const admin = await prisma.user.findUnique({ where: { email: "amine@atlaslabs.co" } });
+  const admin = await prisma.user.findUnique({ where: { email: "karim@atlaslabs.co" } });
   adminId = admin!.id;
   const emp = await prisma.user.findUnique({ where: { email: "sara@atlaslabs.co" } });
   employeeId = emp!.id;

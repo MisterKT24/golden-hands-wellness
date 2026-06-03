@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const user = await prisma.user.findUnique({ where: { email: lower } });
   if (!user) {
     return NextResponse.json(
-      { error: "No account. Try sara@atlaslabs.co or amine@atlaslabs.co." },
+      { error: "No account. Try sara@atlaslabs.co or karim@atlaslabs.co." },
       { status: 404 }
     );
   }

@@ -24,7 +24,7 @@ export default function SignUpPage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError("This is a demo. Try sara@atlaslabs.co or amine@atlaslabs.co.");
+      setError("This is a demo. Try sara@atlaslabs.co or karim@atlaslabs.co.");
       setLoading(false); return;
     }
     router.push(data.redirect ?? "/dashboard");
@@ -65,7 +65,7 @@ export default function SignUpPage() {
         Already have an account? <Link href="/sign-in" className="text-brand-lavender-ink hover:underline">Sign in</Link>
       </p>
       <p className="mt-6 text-xs text-brand-ink-soft/70 text-center">
-        Demo: enter <span className="font-mono">sara@atlaslabs.co</span> (or <span className="font-mono">amine@…</span>) to use a seeded account.
+        Demo: enter <span className="font-mono">sara@atlaslabs.co</span> (or <span className="font-mono">karim@…</span>) to use a seeded account.
       </p>
     </>
   );

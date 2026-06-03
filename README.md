@@ -22,7 +22,7 @@ No external accounts, API keys, or services required.
 | Role | Email | Password |
 |---|---|---|
 | Employee | `sara@atlaslabs.co` | (anything) |
-| Admin | `amine@atlaslabs.co` | (anything) |
+| Admin | `karim@atlaslabs.co` | (anything) |
 
 ## Scripts
 

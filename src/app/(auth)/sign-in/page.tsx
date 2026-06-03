@@ -61,7 +61,7 @@ export default function SignInPage() {
         New here? <Link href="/sign-up" className="text-brand-lavender-ink hover:underline">Create an account</Link>
       </p>
       <p className="mt-6 text-xs text-brand-ink-soft/70 text-center">
-        Demo: <span className="font-mono">sara@atlaslabs.co</span> or <span className="font-mono">amine@atlaslabs.co</span>, any password.
+        Demo: <span className="font-mono">sara@atlaslabs.co</span> or <span className="font-mono">karim@atlaslabs.co</span>, any password.
       </p>
     </>
   );

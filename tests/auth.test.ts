@@ -7,7 +7,7 @@ describe("resolveRoleFromEmail", () => {
     expect(resolveRoleFromEmail("ADMIN@x.co")).toBe("ADMIN");
   });
   it("returns EMPLOYEE for everything else", () => {
-    expect(resolveRoleFromEmail("amine@atlaslabs.co")).toBe("EMPLOYEE");
+    expect(resolveRoleFromEmail("karim@atlaslabs.co")).toBe("EMPLOYEE");
     expect(resolveRoleFromEmail("sara@atlaslabs.co")).toBe("EMPLOYEE");
     expect(resolveRoleFromEmail("anyone@anywhere.com")).toBe("EMPLOYEE");
   });

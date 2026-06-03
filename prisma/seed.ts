@@ -74,8 +74,8 @@ export async function runSeed() {
 
   const admin = await prisma.user.create({
     data: {
-      email: "amine@atlaslabs.co",
-      name: "Amine Bouazza",
+      email: "karim@atlaslabs.co",
+      name: "Karim Tazi",
       role: adminRole,
       jobTitle: "Head of People",
       department: "Operations",
@@ -198,7 +198,7 @@ async function main() {
   await runSeed();
   console.log("✓ Seed complete. Demo accounts:");
   console.log("   Employee : sara@atlaslabs.co     (pwd: any)");
-  console.log("   Admin    : amine@atlaslabs.co    (pwd: any)");
+  console.log("   Admin    : karim@atlaslabs.co    (pwd: any)");
 }
 
 const invokedDirectly =
