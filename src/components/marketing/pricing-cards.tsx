@@ -31,7 +31,7 @@ export async function PricingCards() {
         sublabel="per month, up to 25 employees"
         features={team.features.split("\n")}
         ctaLabel="Start free trial"
-        ctaHref="/sign-up"
+        ctaHref="/checkout/team"
       />
       <PriceCard
         name="Enterprise"
