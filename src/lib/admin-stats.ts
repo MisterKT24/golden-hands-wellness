@@ -25,6 +25,7 @@ function isoDate(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
+/* eslint-disable @typescript-eslint/no-unused-vars -- _bookings/_windowDays preserved for the documented signature and to match the test invocations */
 export function countActiveEmployees(
   users: MinimalUser[],
   _bookings: MinimalBooking[],
@@ -33,6 +34,7 @@ export function countActiveEmployees(
 ): number {
   return users.filter(u => u.role === "EMPLOYEE" && activeUserIds.has(u.id)).length;
 }
+/* eslint-enable @typescript-eslint/no-unused-vars */
 
 export function sessionsThisMonth(bookings: MinimalBooking[], now: Date): number {
   return bookings.filter(b =>

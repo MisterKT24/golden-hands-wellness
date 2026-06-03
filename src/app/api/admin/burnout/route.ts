@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { mockLatency } from "@/lib/latency";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export async function GET(_req: Request) {
   await mockLatency();
   const session = await getSession();
