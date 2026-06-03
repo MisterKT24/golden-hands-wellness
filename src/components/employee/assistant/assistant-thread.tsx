@@ -31,6 +31,8 @@ export function AssistantThread({ userName }: { userName: string }) {
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const idCounter = useRef(0);
+  const nextId = (prefix: string) => `${prefix}-${++idCounter.current}`;
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -39,7 +41,7 @@ export function AssistantThread({ userName }: { userName: string }) {
   async function send(text: string) {
     const trimmed = text.trim();
     if (!trimmed || thinking) return;
-    const userMsg: ChatMessage = { id: `u-${Date.now()}`, role: "user", text: trimmed };
+    const userMsg: ChatMessage = { id: nextId("u"), role: "user", text: trimmed };
     setMessages(m => [...m, userMsg]);
     setInput("");
     setThinking(true);
@@ -47,7 +49,7 @@ export function AssistantThread({ userName }: { userName: string }) {
       const data = await apiPost<SuggestResponse>("/api/assistant/suggest", { message: trimmed });
       await new Promise(r => setTimeout(r, 500));
       const reply: ChatMessage = {
-        id: `a-${Date.now()}`,
+        id: nextId("a"),
         role: "assistant",
         text: data.reply,
         suggestion: data.suggestion,
@@ -55,7 +57,7 @@ export function AssistantThread({ userName }: { userName: string }) {
       setMessages(m => [...m, reply]);
     } catch {
       setMessages(m => [...m, {
-        id: `a-err-${Date.now()}`,
+        id: nextId("a-err"),
         role: "assistant",
         text: "I had trouble finding a suggestion just now. Try again in a moment.",
       }]);
