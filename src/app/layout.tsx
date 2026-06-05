@@ -17,6 +17,7 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Golden Hands Wellness — Free your mind",
   description:
     "Professional massage services delivered directly to you. Reduce burnout, boost retention.",
